@@ -4,6 +4,7 @@ export type Locale = (typeof locales)[number];
 export const site = {
   url: 'https://minoru.bio',
   name: 'Minoru Kitayama',
+  handle: '@enjoydarts',
   role: 'Software Engineer & Indie Developer',
   email: 'me@minoru.email',
   github: 'https://github.com/enjoydarts',
