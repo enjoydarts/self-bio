@@ -132,5 +132,5 @@ export async function getWriting(locale: Locale): Promise<WritingPost[]> {
     if (selected.size >= postLimit) break;
     selected.add(post);
   }
-  return ranked.filter((post) => selected.has(post));
+  return newest.filter((post) => selected.has(post));
 }

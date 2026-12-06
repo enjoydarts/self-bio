@@ -69,7 +69,7 @@ const projects: Project[] = [
       {
         title: 'I built a URL shortener that lives in your Cloudflare account',
         url: 'https://dev.to/enjoydarts/i-built-a-url-shortener-that-lives-in-your-cloudflare-account-4old',
-        source: 'DEV Community',
+        source: 'DEV',
         lang: 'en',
       },
       {

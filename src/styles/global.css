@@ -233,7 +233,7 @@ h2:lang(ja) { font-size: clamp(1.75rem, 3.45vw, 2.8rem); letter-spacing: -.055em
   text-decoration: none;
 }
 .post-meta, .writing-row time { color: var(--muted); font-size: .79rem; }
-.post-meta { display: flex; align-items: center; gap: 10px; }
+.post-meta { display: grid; grid-template-columns: 3.75em 3em; align-items: center; }
 .post-meta span:first-child { color: var(--ink); font-weight: 665; }
 .post-meta span:last-child { border-left: 1px solid var(--line); padding-left: 10px; }
 .post-title { font-size: 1rem; font-weight: 610; line-height: 1.5; overflow-wrap: anywhere; }

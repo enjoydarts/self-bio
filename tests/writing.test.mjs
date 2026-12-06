@@ -5,7 +5,7 @@ import { getWriting } from '../src/lib/server/writing.ts';
 const blogLinkrovia = 'https://enjoydarts.blog/archives/1003';
 const devLinkrovia = 'https://dev.to/enjoydarts/i-built-a-url-shortener-that-lives-in-your-cloudflare-account-4old';
 
-test('offline writing retains all sources and puts the local Linkrovia edition first', async (context) => {
+test('offline writing retains all sources and orders both locales by publication date', async (context) => {
   const previousValue = process.env.WRITING_OFFLINE;
   process.env.WRITING_OFFLINE = '1';
   context.after(() => {
@@ -20,10 +20,12 @@ test('offline writing retains all sources and puts the local Linkrovia edition f
   const [english, japanese] = await Promise.all([getWriting('en'), getWriting('ja')]);
 
   assert.equal(fetchFeeds.mock.callCount(), 0);
-  assert.deepEqual(new Set(english.map((post) => post.source)), new Set(['DEV', 'Blog', 'Zenn']));
-  assert.deepEqual(new Set(japanese.map((post) => post.source)), new Set(['DEV', 'Blog', 'Zenn']));
-  assert.deepEqual(english.filter((post) => post.topic === 'linkrovia').map((post) => post.url), [devLinkrovia, blogLinkrovia]);
-  assert.deepEqual(japanese.filter((post) => post.topic === 'linkrovia').map((post) => post.url), [blogLinkrovia, devLinkrovia]);
+  for (const posts of [english, japanese]) {
+    assert.deepEqual(new Set(posts.map((post) => post.source)), new Set(['DEV', 'Blog', 'Zenn']));
+    const dates = posts.map((post) => post.date);
+    assert.deepEqual(dates, dates.toSorted((a, b) => b.localeCompare(a)));
+    assert.deepEqual(posts.filter((post) => post.topic === 'linkrovia').map((post) => post.url), [devLinkrovia, blogLinkrovia]);
+  }
 });
 
 test('a partial feed outage keeps snapshots while valid items refresh without URL duplicates', async (context) => {
@@ -59,5 +61,7 @@ test('a partial feed outage keeps snapshots while valid items refresh without UR
     assert.equal(posts.some((post) => post.url.includes('example.com')), false);
     assert.equal(posts.some((post) => post.url === devLinkrovia), true);
     assert.equal(posts.some((post) => post.source === 'Zenn'), true);
+    const dates = posts.map((post) => post.date);
+    assert.deepEqual(dates, dates.toSorted((a, b) => b.localeCompare(a)));
   }
 });
