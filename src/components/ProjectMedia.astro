@@ -1,0 +1,29 @@
+---
+import type { Project } from '../lib/server/projects';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  eager?: boolean;
+  detail?: boolean;
+}
+
+const { project, locale, eager = false, detail = false } = Astro.props;
+const { image } = project;
+---
+<div class:list={['project-media', project.tone, { detail }]}>
+  {image ? (
+    <img
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={image.alt[locale]}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    />
+  ) : (
+    <span class="project-media-fallback" aria-hidden="true">{project.name}</span>
+  )}
+</div>

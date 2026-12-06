@@ -1,5 +1,6 @@
 # build output
 dist/
+artifacts/portfolio-review/
 # generated types
 .astro/
 

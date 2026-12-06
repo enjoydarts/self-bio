@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "check": "astro check",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.*",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -1,109 +1,151 @@
 ---
-import { getEntry } from 'astro:content';
+import { copy, pagePath, site, type Locale } from '../lib/site';
 import '../styles/global.css';
 
 interface Props {
-  title?: string;
-  description?: string;
+  locale: Locale;
+  project?: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  structuredData?: object;
+  notFound?: boolean;
 }
 
-const profile = (await getEntry('profile', 'main'))!;
-
-const { title = profile.data.title, description = profile.data.description } = Astro.props;
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${profile.data.url}/#person`,
-      "name": profile.data.name,
-      "jobTitle": profile.data.subtitle,
-      "description": profile.data.description,
-      "url": profile.data.url,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${profile.data.url}/images/avatar.png`,
-        "width": 400,
-        "height": 400
-      },
-      "sameAs": [
-        "https://github.com/enjoydarts",
-        "https://x.com/enjoydarts",
-        "https://threads.net/darts",
-        "https://enjoydarts.blog"
-      ],
-      "knowsAbout": [
-        "Ruby",
-        "PHP",
-        "TypeScript",
-        "Web Development",
-        "Full Stack Development",
-        "Ruby on Rails",
-        "Laravel",
-        "React",
-        "Vue.js",
-        "Next.js",
-        "Tailwind CSS"
-      ],
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "Freelance Web Engineer",
-        "occupationLocation": {
-          "@type": "Country",
-          "name": "Japan"
-        }
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${profile.data.url}/#website`,
-      "url": profile.data.url,
-      "name": profile.data.title,
-      "description": profile.data.description,
-      "author": {
-        "@id": `${profile.data.url}/#person`
-      },
-      "inLanguage": "ja-JP"
-    }
-  ]
-};
+const { locale, project, title, description, image = '/og.png', imageAlt = site.name, structuredData, notFound = false } = Astro.props;
+const t = copy[locale];
+const alternate = locale === 'en' ? 'ja' : 'en';
+const home = pagePath(locale);
+const path = pagePath(locale, project);
+const canonical = site.url + path;
+const descriptionImage = site.url + image;
+const sections = ['', 'projects', 'writing', 'about', 'contact'];
+const alternatePath = pagePath(alternate, project);
+const localeTag = locale === 'en' ? 'en_US' : 'ja_JP';
+const alternateTag = locale === 'en' ? 'ja_JP' : 'en_US';
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('minoru-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-
-    <!-- OGP -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={`${profile.data.url}/og.png.png`} />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@enjoydarts" />
-    <meta name="twitter:creator" content="@enjoydarts" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${profile.data.url}/og.png.png`} />
-
-    <!-- Favicons -->
+    {notFound ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={site.url + pagePath('en', project)} />
+        <link rel="alternate" hreflang="ja" href={site.url + pagePath('ja', project)} />
+        <link rel="alternate" hreflang="x-default" href={site.url + pagePath('en', project)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content={localeTag} />
+        <meta property="og:locale:alternate" content={alternateTag} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={descriptionImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content="@enjoydarts" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={descriptionImage} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-
-    <!-- Twitter Widgets -->
-    <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8" crossorigin="anonymous"></script>
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href={home} aria-label={`minoru.bio — ${site.name}`}>minoru<span>.bio</span></a>
+        <nav class="site-nav" aria-label={t.navLabel}>
+          {t.nav.map((item, index) => (
+            <a
+              href={sections[index] ? home + '#' + sections[index] : home}
+              aria-current={!project && !notFound && index === 0 ? 'page' : undefined}
+            >{item}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <a id="language-switch" class="language-switch" data-language-switch href={alternatePath} lang={alternate} hreflang={alternate} aria-label={t.switchLabel}>{t.switchLanguage}</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label={t.switchTheme} aria-pressed="false" hidden>
+            <span class="theme-disc" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <small>© {new Date().getUTCFullYear()} {site.name}</small>
+        <nav aria-label={t.footer}>
+          <a href={site.github} rel="me">GitHub</a>
+          <a href={site.x} rel="me">X</a>
+          <a href={site.sources.Blog} rel="me">{t.blog}</a>
+          <a data-language-switch href={alternatePath} lang={alternate} hreflang={alternate} aria-label={t.switchLabel}>{t.switchLanguage}</a>
+        </nav>
+      </div>
+    </footer>
+    <script is:inline>
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : prefersDark.matches;
+      const syncTheme = () => themeToggle.setAttribute('aria-pressed', String(isDark()));
+      syncTheme();
+      themeToggle.hidden = false;
+      prefersDark.addEventListener('change', syncTheme);
+      themeToggle.addEventListener('click', () => {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        syncTheme();
+        try { localStorage.setItem('minoru-theme', root.dataset.theme); } catch {}
+      });
+
+      const switches = document.querySelectorAll('[data-language-switch]');
+      const knownAnchors = ['#projects', '#writing', '#about', '#contact'];
+      function keepSection() {
+        const section = knownAnchors.includes(location.hash) ? location.hash : '';
+        for (const link of switches) {
+          link.setAttribute('href', link.pathname + section);
+        }
+      }
+      keepSection();
+      addEventListener('hashchange', keepSection);
+      for (const link of switches) {
+        link.addEventListener('click', () => {
+          try { localStorage.setItem('minoru-language', link.hreflang); } catch {}
+        });
+      }
+
+      const returnHome = document.querySelector('[data-preferred-home]');
+      if (returnHome) {
+        try {
+          if (localStorage.getItem('minoru-language') === 'ja') {
+            returnHome.href = '/ja/';
+            returnHome.lang = 'ja';
+            returnHome.textContent = '日本語のホームへ';
+          }
+        } catch {}
+      }
+    </script>
   </body>
 </html>

@@ -1,55 +1,33 @@
 import { OGImageRoute } from 'astro-og-canvas';
-import { getEntry } from 'astro:content';
+import { getPublicProjects } from '../lib/server/projects';
+import { copy, site } from '../lib/site';
 
-const profile = (await getEntry('profile', 'main'))!;
+const projects = Object.fromEntries(getPublicProjects().map((project) => [
+  `og/${project.slug}`,
+  {
+    title: project.name,
+    description: `${project.localized.en.description}\n\n${site.name} / minoru.bio`,
+    tone: project.tone,
+  },
+]));
 
 export const { getStaticPaths, GET } = await OGImageRoute({
   param: 'route',
-
+  getSlug: (key) => key,
   pages: {
-    'og': {
-      title: profile.data.name,
-      description: `${profile.data.subtitle}\nRuby, PHP, TypeScript\n\n● Available for Work`,
+    og: { title: site.name, description: `${copy.en.role}\n\nminoru.bio`, tone: 'neutral' },
+    ...projects,
+  },
+  getImageOptions: (_, page) => ({
+    title: page.title,
+    description: page.description,
+    fonts: ['./src/assets/inter-semibold.ttf'],
+    bgGradient: [page.tone === 'linkrovia' ? [13, 23, 41] : page.tone === 'vistink' ? [41, 50, 43] : [38, 35, 31]],
+    border: { color: page.tone === 'linkrovia' ? [45, 212, 191] : page.tone === 'vistink' ? [185, 207, 174] : [239, 143, 112], width: 14 },
+    padding: 88,
+    font: {
+      title: { families: ['Inter'], weight: 'SemiBold', size: 94, color: [251, 248, 241] },
+      description: { families: ['Inter'], weight: 'SemiBold', size: 35, color: [223, 219, 211], lineHeight: 1.36 },
     },
-  },
-
-  getImageOptions: async (_, page) => {
-    return {
-      title: page.title,
-      description: page.description,
-      logo: {
-        path: './public/images/avatar.png',
-        size: [200],
-      },
-      bgGradient: [[26, 26, 26]],
-      border: { color: [0, 212, 255], width: 20 },
-      padding: 80,
-      font: {
-        title: {
-          size: 64,
-          families: [
-            'Inter',
-            'Noto Sans JP',
-          ],
-          weight: 'SemiBold',
-          color: [255, 255, 255],
-        },
-        description: {
-          size: 32,
-          families: [
-            'Inter',
-            'Noto Sans JP',
-          ],
-          weight: 'Normal',
-          color: [176, 176, 176],
-        },
-      },
-      fonts: [
-        'https://api.fontsource.org/v1/fonts/inter/latin-400-normal.ttf',
-        'https://api.fontsource.org/v1/fonts/inter/latin-600-normal.ttf',
-        'https://api.fontsource.org/v1/fonts/noto-sans-jp/japanese-400-normal.ttf',
-        'https://api.fontsource.org/v1/fonts/noto-sans-jp/japanese-600-normal.ttf',
-      ],
-    };
-  },
+  }),
 });

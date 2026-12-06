@@ -1,156 +1,38 @@
-# Self Bio
+# minoru.bio
 
-Astro + Tailwind CSS v4で構築した個人プロフィールページ
+Minoru Kitayama の個人ポートフォリオです。Astro と TypeScript で静的 HTML を生成します。
 
-## 技術スタック
+## ローカル開発
 
-- **[Astro](https://astro.build/)** - 静的サイトジェネレーター
-- **[Astro Content Collections](https://docs.astro.build/ja/guides/content-collections/)** - 型安全なコンテンツ管理
-- **[Tailwind CSS v4](https://tailwindcss.com/)** - ユーティリティファーストCSSフレームワーク
-- **[Zod](https://zod.dev/)** - スキーマ検証
-- **TypeScript** - 型安全なコード
-- **Cloudflare Pages** - ホスティング・デプロイ
+Node.js 22.12.0 以上が必要です。
 
-## 特徴
-
-- 🎨 純粋なTailwind CSSユーティリティ（CSS90%削減）
-- 📱 完全レスポンシブデザイン
-- 🧩 コンポーネントベースアーキテクチャ
-- 📊 Content Collections + Zodスキーマで型安全なデータ管理
-- 🔒 セキュリティヘッダー（CSP、HSTS等）完備
-- 🖼️ OGP画像の動的生成（astro-og-canvas）
-- 🏷️ 構造化データ（JSON-LD）でSEO最適化
-- 🚀 パフォーマンス最適化（キャッシュ制御、画像最適化）
-- 🔄 ブログフィード動的統合
-- 📦 CDNベースの技術スタックアイコン
-- ✅ GitHub Actions CI/CD
-
-## ディレクトリ構成
-
-```text
-/
-├── .github/
-│   └── workflows/       # GitHub Actions CI/CD
-├── public/
-│   ├── _headers         # セキュリティヘッダー・キャッシュ制御
-│   └── images/          # 静的画像（アバター、ファビコン）
-├── src/
-│   ├── components/      # Astroコンポーネント
-│   │   ├── ui/         # 再利用可能UIコンポーネント
-│   │   └── *.astro     # ページセクション
-│   ├── content/         # Content Collections（型安全なデータ）
-│   │   ├── config.ts   # Zodスキーマ定義
-│   │   ├── profile/    # プロフィール情報
-│   │   ├── links/      # ソーシャルリンク
-│   │   ├── services/   # 提供サービス
-│   │   └── tech-stack/ # 技術スタック
-│   ├── layouts/         # ページレイアウト
-│   ├── pages/           # ルート
-│   │   ├── index.astro
-│   │   └── [...route].png.ts  # OGP画像生成
-│   └── styles/          # グローバルCSS
-└── package.json
-```
-
-## 開発
-
-依存関係のインストール:
-
-```bash
-npm install
-```
-
-ローカル開発サーバー起動:
-
-```bash
+```sh
+npm ci
 npm run dev
-```
-
-本番ビルド:
-
-```bash
 npm run build
-```
-
-本番ビルドプレビュー:
-
-```bash
+npm test
 npm run preview
 ```
 
-## デプロイ
+`npm run check` で Astro の型チェックを単独実行できます。`npm test` は直前のビルド出力も検査します。
 
-Cloudflare Pagesで以下の設定でデプロイ:
+## コンテンツを更新する
 
-- **ビルドコマンド**: `npm run build`
-- **ビルド出力ディレクトリ**: `/dist`
-- **Node.jsバージョン**: 20
+| 更新内容 | 編集先 |
+| --- | --- |
+| プロフィール、連絡先、各セクションの日英コピー | `src/lib/site.ts` |
+| プロジェクト、技術構成、関連記事、画像の代替テキスト | `src/lib/server/projects.ts` |
+| 記事取得先と表示順 | `src/lib/server/writing.ts` |
+| 外部サービスに接続できないときに使う掲載記事 | `src/content/writing.json` |
 
-## カスタマイズ
+プロジェクトを追加するときは、一意のスラッグ、日英の説明、公開可否、表示順を指定します。`visibility: 'public'` の項目から、一覧、日英の詳細ページ、サイトマップ、OG 画像が生成されます。大きく見せるプロジェクトには `featured: true` を指定してください。公開前の画像や添付ファイルは、静的に配信される `public/` に置かないでください。
 
-### プロフィール情報の更新
+既存の製品画像は `public/images/projects/` にあります。Linkrovia は公式リポジトリのサンプル画面を使用しています。Vistink は開発者の公開記事に掲載されたサンプル画面を使用しています。Inter は SIL Open Font License で、ライセンスは `public/fonts/OFL-Inter.txt` にあります。
 
-`src/content/profile/main.json` を編集:
+記事取得はビルド時に Blog と Zenn の RSS および DEV の公開 API に接続します。同一の URL は一件にまとめ、複数媒体で扱ったテーマにはスナップショットで共通の `topic` を指定できます。サイト上に新着を反映するには再ビルドします。外部接続を使わない場合は `WRITING_OFFLINE=1 npm run build` を実行します。
 
-```json
-{
-  "name": "あなたの名前",
-  "title": "あなたの肩書き",
-  "subtitle": "職業・役職",
-  "description": "自己紹介文",
-  ...
-}
-```
+## URL と配信
 
-### ソーシャルリンクの追加・変更
-
-`src/content/links/` ディレクトリに新しいJSONファイルを追加:
-
-```json
-{
-  "name": "サービス名",
-  "url": "https://example.com/your-profile",
-  "displayUrl": "example.com/your-profile",
-  "icon": "SVG path data",
-  "rel": "me"
-}
-```
-
-スキーマ定義は `src/content/config.ts` で確認できます。
-
-### サービス一覧の更新
-
-`src/content/services/` ディレクトリ内のJSONファイルを編集。
-
-### 技術スタックの更新
-
-`src/content/tech-stack/` ディレクトリ内のJSONファイルを編集。
-
-アイコンは以下のCDNから自動取得:
-- [Simple Icons](https://simpleicons.org/)
-- [Skill Icons](https://skillicons.dev/)
-
-## データ検証
-
-Content Collectionsを使用しているため、データの整合性はビルド時に自動検証されます。
-
-- URLフォーマットの検証
-- 必須フィールドのチェック
-- 型の整合性確認
-
-スキーマに違反するデータがあるとビルドが失敗するため、データの破綻を防げます。
-
-## セキュリティ
-
-以下のセキュリティヘッダーを実装（`public/_headers`）:
-
-- Content-Security-Policy（CSP）
-- Strict-Transport-Security（HSTS）
-- X-Frame-Options
-- X-Content-Type-Options
-- Referrer-Policy
-- Permissions-Policy
-
-## ライセンス
-
-© 2026 Minoru Kitayama
+- 英語トップページは `/`、日本語は `/ja/` です。
+- プロジェクトは `/projects/<slug>/` と `/ja/projects/<slug>/` です。
+- Cloudflare への配信対象は `dist/` です。セキュリティヘッダーと旧 OG 画像 URL のリダイレクトは `public/_headers` と `public/_redirects` で管理します。

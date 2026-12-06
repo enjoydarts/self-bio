@@ -1,0 +1,65 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Home from '../components/Home.astro';
+import Layout from '../layouts/Layout.astro';
+import { copy, locales, pagePath, site } from '../lib/site';
+import { getPublicProjects } from '../lib/server/projects';
+
+export const getStaticPaths = (() => {
+  const projects = getPublicProjects();
+  return locales.flatMap((locale) => [
+    { params: { page: pagePath(locale).slice(1, -1) || undefined }, props: { locale, project: undefined } },
+    ...projects.map((project) => ({
+      params: { page: pagePath(locale, project.slug).slice(1, -1) },
+      props: { locale, project },
+    })),
+  ]);
+}) satisfies GetStaticPaths;
+
+const { locale, project } = Astro.props;
+const projects = getPublicProjects();
+const t = copy[locale];
+const person = `${site.url}/#person`;
+const canonical = site.url + pagePath(locale, project?.slug);
+const title = project ? `${project.name} | ${site.name}` : `${site.name} | ${t.role}`;
+const description = project ? project.localized[locale].description : t.description;
+const next = projects.find((item) => item.slug !== project?.slug);
+const structuredData = project ? {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: project.name,
+  description,
+  url: canonical,
+  inLanguage: locale,
+  author: { '@type': 'Person', '@id': person, name: site.name },
+  sameAs: [project.website, project.repository].filter(Boolean),
+  ...(project.image && { image: site.url + project.image.src }),
+} : {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': person,
+    name: site.name,
+    url: site.url,
+    jobTitle: t.role,
+    image: `${site.url}/images/avatar.png`,
+    sameAs: [site.github, site.x, ...Object.values(site.sources)],
+  },
+};
+---
+
+<Layout
+  {locale}
+  project={project?.slug}
+  {title}
+  {description}
+  image={project ? `/og/${project.slug}.png` : undefined}
+  imageAlt={project ? `${project.name} · ${site.name}` : undefined}
+  {structuredData}
+>
+  {project ? <CaseStudy {locale} {project} {next} /> : <Home {locale} {projects} />}
+</Layout>
