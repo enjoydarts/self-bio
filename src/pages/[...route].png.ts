@@ -1,6 +1,6 @@
 import { OGImageRoute } from 'astro-og-canvas';
 import { getPublicProjects } from '../lib/server/projects';
-import { copy, site } from '../lib/site';
+import { site } from '../lib/site';
 
 const projects = Object.fromEntries(getPublicProjects().map((project) => [
   `og/${project.slug}`,
@@ -15,7 +15,7 @@ export const { getStaticPaths, GET } = await OGImageRoute({
   param: 'route',
   getSlug: (key) => key,
   pages: {
-    og: { title: site.name, description: `${copy.en.role}\n\nminoru.bio`, tone: 'neutral' },
+    og: { title: site.name, description: `${site.role}\n\nminoru.bio`, tone: 'neutral' },
     ...projects,
   },
   getImageOptions: (_, page) => ({

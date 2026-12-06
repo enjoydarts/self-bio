@@ -22,7 +22,7 @@ const projects = getPublicProjects();
 const t = copy[locale];
 const person = `${site.url}/#person`;
 const canonical = site.url + pagePath(locale, project?.slug);
-const title = project ? `${project.name} | ${site.name}` : `${site.name} | ${t.role}`;
+const title = project ? `${project.name} | ${site.name}` : `${site.name} | ${site.role}`;
 const description = project ? project.localized[locale].description : t.description;
 const next = projects.find((item) => item.slug !== project?.slug);
 const structuredData = project ? {
@@ -45,7 +45,7 @@ const structuredData = project ? {
     '@id': person,
     name: site.name,
     url: site.url,
-    jobTitle: t.role,
+    jobTitle: site.role,
     image: `${site.url}/images/avatar.png`,
     sameAs: [site.github, site.x, ...Object.values(site.sources)],
   },

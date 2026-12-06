@@ -4,6 +4,7 @@ export type Locale = (typeof locales)[number];
 export const site = {
   url: 'https://minoru.bio',
   name: 'Minoru Kitayama',
+  role: 'Software Engineer & Indie Developer',
   email: 'me@minoru.email',
   github: 'https://github.com/enjoydarts',
   x: 'https://x.com/enjoydarts',
@@ -21,8 +22,7 @@ export function pagePath(locale: Locale, project?: string) {
 
 export const copy = {
   en: {
-    role: 'Software Engineer',
-    description: 'Software, open source, and experiments by Minoru Kitayama, a software engineer traveling around Japan.',
+    description: 'Software, open source, and experiments by Minoru Kitayama, a software engineer and indie developer traveling around Japan.',
     navLabel: 'Main navigation',
     skip: 'Skip to content',
     nav: ['Home', 'Projects', 'Writing', 'About', 'Contact'],
@@ -70,8 +70,7 @@ export const copy = {
     nextProject: 'Explore another project',
   },
   ja: {
-    role: 'ソフトウェアエンジニア',
-    description: '日本各地を旅しながら活動するソフトウェアエンジニア、Minoru Kitayamaの個人開発、OSS、技術記事。',
+    description: '日本各地を旅しながら活動するソフトウェアエンジニア・個人開発者、Minoru Kitayamaの制作物、OSS、技術記事。',
     navLabel: 'メインナビゲーション',
     skip: '本文へ移動',
     nav: ['ホーム', '制作物', '記事', '自己紹介', '連絡先'],

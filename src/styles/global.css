@@ -121,7 +121,7 @@ body:lang(ja) { line-height: 1.8; line-break: strict; overflow-wrap: anywhere; }
   text-transform: uppercase;
 }
 .eyebrow:lang(ja) { letter-spacing: .03em; }
-.hero-role { color: var(--accent); }
+.hero-role { color: var(--accent); text-transform: none; }
 .hero h1, .case-header h1 {
   font-weight: 710;
   letter-spacing: -.065em;
