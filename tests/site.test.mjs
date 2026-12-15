@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
+import vm from 'node:vm';
 import { test } from 'node:test';
 
 const base = new URL('../dist/', import.meta.url);
@@ -8,6 +9,73 @@ const readRoutes = async () => Array.from(
   (await read('sitemap.xml')).matchAll(/<loc>https:\/\/minoru\.bio\/([^<]*)<\/loc>/g),
   (match) => match[1],
 );
+
+function runLanguageScript(markup, pathname, options = {}) {
+  const { languages, language, storedLanguage, storageThrows = false } = options;
+  const script = Array.from(markup.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g), (match) => match[1])
+    .find((content) => content.includes('japanesePath'));
+  if (!script) return { redirects: [], home: null };
+  const redirects = [];
+  const events = {};
+  const returnHome = {};
+  const storage = {
+    getItem(key) {
+      if (storageThrows) throw new Error('storage unavailable');
+      return key === 'minoru-language' ? storedLanguage : null;
+    },
+    setItem() {},
+  };
+  const context = {
+    document: {
+      querySelector: () => returnHome,
+    },
+    navigator: { languages, language },
+    localStorage: storage,
+    location: {
+      pathname,
+      search: '?source=test',
+      hash: '#about',
+      replace: (url) => redirects.push(url),
+    },
+    addEventListener: (name, callback) => { events[name] = callback; },
+  };
+  vm.runInNewContext(script, context);
+  if (events.DOMContentLoaded) events.DOMContentLoaded();
+  const home = returnHome.href ? {
+    href: returnHome.href,
+    lang: returnHome.lang,
+    textContent: returnHome.textContent,
+  } : null;
+  return { redirects, home };
+}
+
+test('browser language selects a matching localized page with English fallback', async () => {
+  const home = await read('index.html');
+  const project = await read('projects/sifto/index.html');
+  const japaneseHome = await read('ja/index.html');
+
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['fr-CA', 'JA-jp'], language: 'fr-CA' }).redirects, ['/ja/?source=test#about']);
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['en-US', 'ja-JP'], language: 'ja-JP' }).redirects, []);
+  assert.deepEqual(runLanguageScript(project, '/projects/sifto/', { languages: ['ja-JP'], language: 'en' }).redirects, ['/ja/projects/sifto/?source=test#about']);
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['fr-FR'], language: 'en-US' }).redirects, []);
+  assert.deepEqual(runLanguageScript(home, '/', { languages: [], language: 'ja-JP' }).redirects, ['/ja/?source=test#about']);
+  assert.deepEqual(runLanguageScript(home, '/', { language: 'de-DE' }).redirects, []);
+  assert.deepEqual(runLanguageScript(japaneseHome, '/ja/', { languages: ['en-US'], language: 'en-US' }).redirects, []);
+});
+
+test('saved language choice takes precedence and browser detection survives storage errors', async () => {
+  const home = await read('index.html');
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['en-US'], language: 'en-US', storedLanguage: 'ja' }).redirects, ['/ja/?source=test#about']);
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['ja-JP'], language: 'ja-JP', storedLanguage: 'en' }).redirects, []);
+  assert.deepEqual(runLanguageScript(home, '/', { languages: ['ja-JP'], language: 'ja-JP', storageThrows: true }).redirects, ['/ja/?source=test#about']);
+});
+
+test('missing pages do not redirect based on the browser language', async () => {
+  const missing = await read('404.html');
+  const result = runLanguageScript(missing, '/missing', { languages: ['ja-JP'], language: 'ja-JP' });
+  assert.deepEqual(result.redirects, []);
+  assert.deepEqual(result.home, { href: '/ja/', lang: 'ja', textContent: '日本語のホームへ' });
+});
 
 test('each localized page has reciprocal canonical, hreflang and share metadata', async () => {
   for (const route of await readRoutes()) {

@@ -22,6 +22,7 @@ const canonical = site.url + path;
 const descriptionImage = site.url + image;
 const sections = ['', 'projects', 'writing', 'about', 'contact'];
 const alternatePath = pagePath(alternate, project);
+const japanesePath = locale === 'en' && !notFound ? alternatePath : null;
 const localeTag = locale === 'en' ? 'en_US' : 'ja_JP';
 const alternateTag = locale === 'en' ? 'ja_JP' : 'en_US';
 ---
@@ -32,6 +33,34 @@ const alternateTag = locale === 'en' ? 'ja_JP' : 'en_US';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    {(japanesePath || notFound) && (
+      <script is:inline define:vars={{ japanesePath, notFound }}>
+        let language;
+        try {
+          language = localStorage.getItem('minoru-language');
+        } catch {}
+
+        if (language !== 'en' && language !== 'ja') {
+          const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+          language = preferences
+            .map((tag) => tag?.toLowerCase().split('-')[0])
+            .find((tag) => tag === 'en' || tag === 'ja') ?? 'en';
+        }
+
+        if (language === 'ja' && japanesePath) {
+          location.replace(japanesePath + location.search + location.hash);
+        }
+
+        if (language === 'ja' && notFound) {
+          addEventListener('DOMContentLoaded', () => {
+            const returnHome = document.querySelector('[data-preferred-home]');
+            returnHome.href = '/ja/';
+            returnHome.lang = 'ja';
+            returnHome.textContent = '日本語のホームへ';
+          });
+        }
+      </script>
+    )}
     <script is:inline>
       try {
         const theme = localStorage.getItem('minoru-theme');
@@ -134,17 +163,6 @@ const alternateTag = locale === 'en' ? 'ja_JP' : 'en_US';
         link.addEventListener('click', () => {
           try { localStorage.setItem('minoru-language', link.hreflang); } catch {}
         });
-      }
-
-      const returnHome = document.querySelector('[data-preferred-home]');
-      if (returnHome) {
-        try {
-          if (localStorage.getItem('minoru-language') === 'ja') {
-            returnHome.href = '/ja/';
-            returnHome.lang = 'ja';
-            returnHome.textContent = '日本語のホームへ';
-          }
-        } catch {}
       }
     </script>
   </body>
