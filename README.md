@@ -29,7 +29,7 @@ npm run preview
 
 既存の製品画像は `public/images/projects/` にあります。Linkrovia は公式リポジトリのサンプル画面を使用しています。Vistink は開発者の公開記事に掲載されたサンプル画面を使用しています。Inter は SIL Open Font License で、ライセンスは `public/fonts/OFL-Inter.txt` にあります。
 
-記事取得はビルド時に Blog と Zenn の RSS および DEV の公開 API に接続します。同一の URL は一件にまとめ、複数媒体で扱ったテーマにはスナップショットで共通の `topic` を指定できます。サイト上に新着を反映するには再ビルドします。外部接続を使わない場合は `WRITING_OFFLINE=1 npm run build` を実行します。
+記事取得はビルド時に Blog と Zenn の RSS および DEV の公開 API に接続します。同一の URL は一件にまとめ、複数媒体で扱ったテーマにはスナップショットで共通の `topic` を指定できます。Cloudflare の production Deploy Hook を GitHub Actions の `CLOUDFLARE_WRITING_DEPLOY_HOOK` repository secret に登録すると、毎日 06:17 JST にサイトを再ビルドして新着を反映します。GitHub Actions の「Refresh latest writing」から手動実行もできます。外部接続を使わない場合は `WRITING_OFFLINE=1 npm run build` を実行します。
 
 ## URL と配信
 

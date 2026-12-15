@@ -1,0 +1,36 @@
+name: Refresh latest writing
+
+on:
+  schedule:
+    # Run at 06:17 JST each day.
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger a production rebuild
+        env:
+          CLOUDFLARE_WRITING_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_WRITING_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          if [ -z "$CLOUDFLARE_WRITING_DEPLOY_HOOK" ]; then
+            echo "Add the CLOUDFLARE_WRITING_DEPLOY_HOOK repository secret to enable scheduled refreshes." >&2
+            exit 1
+          fi
+
+          if ! build_uuid="$(
+            printf 'url = "%s"\n' "$CLOUDFLARE_WRITING_DEPLOY_HOOK" |
+              curl --config - --fail --silent --max-time 30 --request POST |
+              jq --exit-status --raw-output 'select(.success == true) | .result.build_uuid | strings | select(length > 0)'
+          )"; then
+            echo "Cloudflare did not accept the rebuild request." >&2
+            exit 1
+          fi
+
+          echo "Cloudflare production build started: $build_uuid"
