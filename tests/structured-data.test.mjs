@@ -1,11 +1,23 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { getProfileStructuredData } from '../src/lib/structured-data.ts';
+import { getProfileStructuredData, personId } from '../src/lib/structured-data.ts';
 import { copy, site } from '../src/lib/site.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, dist), 'utf8');
+
+async function readPage(route) {
+  const markup = await read(`${route}index.html`);
+  const head = markup.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+  assert.ok(head, `Expected a head for /${route}`);
+  const scripts = [...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter(([, attributes]) => /type="application\/ld\+json"/.test(attributes));
+  assert.equal(scripts.length, 1, `Expected one JSON-LD script for /${route}`);
+  const [, , payload] = scripts[0];
+  assert.ok(!payload.includes('<'));
+  return { markup, head, data: JSON.parse(payload) };
+}
 
 const titles = {
   en: 'Minoru Kitayama | Software Engineer & Indie Developer',
@@ -36,7 +48,7 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
   assert.equal(person.name, 'Minoru Kitayama');
   assert.equal(person.givenName, 'Minoru');
   assert.equal(person.familyName, 'Kitayama');
-  assert.deepEqual(person.alternateName, ['enjoydarts', '@enjoydarts']);
+  assert.equal(person.alternateName, 'enjoydarts');
   assert.equal(person.url, 'https://minoru.bio/');
   assert.equal(person.jobTitle, 'Software Engineer & Indie Developer');
   assert.ok(person.description);
@@ -52,7 +64,7 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
   assert.ok(person.sameAs.every((url) => /^https:\/\//.test(url)));
   assert.ok(!person.sameAs.some((url) => url.includes('enjoydarts.dev')));
   assert.ok(Array.isArray(person.knowsAbout) && person.knowsAbout.length > 0);
-  assert.deepEqual(person.knowsLanguage, ['ja']);
+  assert.deepEqual(person.knowsLanguage, ['ja', 'en']);
   assert.equal(person.mainEntityOfPage['@id'], 'https://minoru.bio/#profilepage');
   for (const privateProperty of ['email', 'telephone', 'address', 'birthDate', 'gender']) {
     assert.ok(!(privateProperty in person), `unexpected private property ${privateProperty}`);
@@ -74,6 +86,7 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
     assert.equal(page.url, url);
     assert.equal(page.name, title);
     assert.equal(page.description, description);
+    assert.equal(page.dateModified, '2026-12-17T13:48:06+09:00');
     assert.equal(page.inLanguage, locale);
     assert.equal(page.isPartOf['@id'], website['@id']);
     assert.equal(page.mainEntity['@id'], person['@id']);
@@ -83,19 +96,25 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
 test('home pages emit one safe JSON-LD graph matching helper metadata and contact details', async () => {
   for (const locale of ['en', 'ja']) {
     const route = locale === 'ja' ? 'ja/' : '';
-    const markup = await read(`${route}index.html`);
-    const head = markup.match(/<head>([\s\S]*?)<\/head>/)?.[1];
-    assert.ok(head, `${locale} page has a head`);
-    const scripts = [...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
-      .filter(([, attributes]) => /type="application\/ld\+json"/.test(attributes));
-    assert.equal(scripts.length, 1, `${locale} page has one JSON-LD script in head`);
-
-    const [, , payload] = scripts[0];
-    assert.ok(!payload.includes('<'));
-    const emitted = JSON.parse(payload);
+    const { markup, head, data } = await readPage(route);
     const title = locale === 'ja' ? titles.ja : `${site.name} | ${site.role}`;
-    assert.deepEqual(emitted, getProfileStructuredData(locale, title, copy[locale].description));
+    assert.deepEqual(data, getProfileStructuredData(locale, title, copy[locale].description));
     assert.ok(head.includes(`rel="canonical" href="https://minoru.bio/${route}"`));
     assert.ok(markup.includes(`mailto:${site.email}`));
+  }
+});
+
+test('localized project pages link their software entity to the shared Person', async () => {
+  for (const locale of ['en', 'ja']) {
+    const prefix = locale === 'ja' ? 'ja/' : '';
+    for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio']) {
+      const route = `${prefix}projects/${slug}/`;
+      const { head, data: application } = await readPage(route);
+      const canonical = `${site.url}/${route}`;
+      assert.ok(head.includes(`rel="canonical" href="${canonical}"`));
+      assert.equal(application['@type'], 'SoftwareApplication');
+      assert.equal(application.url, canonical);
+      assert.equal(application.author['@id'], personId);
+    }
   }
 });

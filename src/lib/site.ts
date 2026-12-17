@@ -13,6 +13,8 @@ export const site = {
   role: 'Software Engineer & Indie Developer',
   profileDescription: 'Independent software engineer and indie developer based in Japan.',
   profileImage: '/images/avatar.png',
+  // Update when the published profile or contact information changes.
+  profileModifiedAt: '2026-12-17T13:48:06+09:00',
   topics: [
     'Software Engineering',
     'Web Development',
