@@ -1,11 +1,33 @@
 export const locales = ['en', 'ja'] as const;
 export type Locale = (typeof locales)[number];
 
+const givenName = 'Minoru';
+const familyName = 'Kitayama';
+
 export const site = {
   url: 'https://minoru.bio',
-  name: 'Minoru Kitayama',
+  name: `${givenName} ${familyName}`,
+  givenName,
+  familyName,
   handle: '@enjoydarts',
   role: 'Software Engineer & Indie Developer',
+  profileDescription: 'Independent software engineer and indie developer based in Japan.',
+  profileImage: '/images/avatar.png',
+  topics: [
+    'Software Engineering',
+    'Web Development',
+    'Ruby on Rails',
+    'Laravel',
+    'Go',
+    'Python',
+    'TypeScript',
+    'Next.js',
+    'API Development',
+    'Cloud Computing',
+    'Open Source Software',
+    'Large Language Models',
+    'AI Application Development',
+  ],
   email: 'minoru@kitayama.dev',
   github: 'https://github.com/enjoydarts',
   x: 'https://x.com/enjoydarts',
@@ -72,6 +94,7 @@ export const copy = {
   },
   ja: {
     description: '日本各地を旅しながら活動するソフトウェアエンジニア・個人開発者、Minoru Kitayamaの制作物、OSS、技術記事。',
+    profileTitle: `${site.name} | ソフトウェアエンジニア・個人開発者`,
     navLabel: 'メインナビゲーション',
     skip: '本文へ移動',
     nav: ['ホーム', '制作物', '記事', '自己紹介', '連絡先'],

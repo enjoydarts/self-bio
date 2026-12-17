@@ -4,6 +4,7 @@ import CaseStudy from '../components/CaseStudy.astro';
 import Home from '../components/Home.astro';
 import Layout from '../layouts/Layout.astro';
 import { copy, locales, pagePath, site } from '../lib/site';
+import { getProfileStructuredData, personId } from '../lib/structured-data';
 import { getPublicProjects } from '../lib/server/projects';
 
 export const getStaticPaths = (() => {
@@ -20,7 +21,6 @@ export const getStaticPaths = (() => {
 const { locale, project } = Astro.props;
 const projects = getPublicProjects();
 const t = copy[locale];
-const person = `${site.url}/#person`;
 const canonical = site.url + pagePath(locale, project?.slug);
 const title = project ? `${project.name} | ${site.name}` : `${site.name} | ${site.role}`;
 const description = project ? project.localized[locale].description : t.description;
@@ -32,24 +32,10 @@ const structuredData = project ? {
   description,
   url: canonical,
   inLanguage: locale,
-  author: { '@type': 'Person', '@id': person, name: site.name },
+  author: { '@type': 'Person', '@id': personId, name: site.name },
   sameAs: [project.website, project.repository].filter(Boolean),
   ...(project.image && { image: site.url + project.image.src }),
-} : {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  url: canonical,
-  inLanguage: locale,
-  mainEntity: {
-    '@type': 'Person',
-    '@id': person,
-    name: site.name,
-    url: site.url,
-    jobTitle: site.role,
-    image: `${site.url}/images/avatar.png`,
-    sameAs: [site.github, site.x, ...Object.values(site.sources)],
-  },
-};
+} : getProfileStructuredData(locale, locale === 'ja' ? copy.ja.profileTitle : title, description);
 ---
 
 <Layout
