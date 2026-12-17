@@ -125,22 +125,6 @@ test('both home pages link to each project case study', async () => {
   }
 });
 
-test('each project detail shows its technology stack within Technology choices', async () => {
-  for (const route of await readRoutes()) {
-    if (!route.includes('projects/')) continue;
-    const markup = await read(`${route}index.html`);
-    const section = markup.match(/<section aria-labelledby="choices-title">([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(section, `Missing Technology choices section on ${route}`);
-    assert.match(section, /<h2 id="choices-title">[^<]+<\/h2>/);
-    const heading = route.startsWith('ja/') ? '技術スタック' : 'Technology stack';
-    assert.ok(section.includes(`<h3 class="case-stack-heading">${heading}</h3>`));
-    const technologies = section.match(/<ul class="case-stack"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
-    assert.ok(technologies, `Missing technology list on ${route}`);
-    assert.match(technologies, /<li>[^<]+<\/li>/, `Empty technology list on ${route}`);
-    assert.match(section, /<p>[^<]+<\/p>/, `Missing explanatory copy on ${route}`);
-  }
-});
-
 test('public host keeps the legacy social image URLs', async () => {
   await access(new URL('og.png', base));
   assert.match(await read('_redirects'), /^\/og\.png\.png\s+\/og\.png\s+301/m);

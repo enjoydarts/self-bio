@@ -123,7 +123,7 @@ const projects: Project[] = [
     featured: false,
     order: 2,
     tone: 'vistink',
-    stack: ['TypeScript', 'HTML/CSS', 'Cloudflare Workers', 'Browser Run', 'Playwright', 'Workers KV', 'C++', 'ESP32-S3'],
+    stack: ['TypeScript', 'Cloudflare Workers', 'Browser Run', 'Playwright', 'C++', 'ESP32-S3'],
     repository: 'https://github.com/enjoydarts/vistink',
     // Synthetic-data dashboard examples from https://enjoydarts.blog/archives/1005
     image: {
