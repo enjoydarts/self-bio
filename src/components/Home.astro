@@ -3,6 +3,7 @@ import { copy, pagePath, site, type Locale } from '../lib/site';
 import type { Project } from '../lib/server/projects';
 import { getWriting } from '../lib/server/writing';
 import ProjectMedia from './ProjectMedia.astro';
+import WorkWithMe from './WorkWithMe.astro';
 
 interface Props {
   locale: Locale;
@@ -122,6 +123,8 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'ja-JP
     {t.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 </section>
+
+{locale === 'en' && <WorkWithMe />}
 
 <section id="contact" class="contact-section" aria-labelledby="contact-title">
   <div class="shell contact-inner">

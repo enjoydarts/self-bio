@@ -1,0 +1,50 @@
+---
+import { site } from '../lib/site';
+
+const subject = encodeURIComponent('Technical Collaboration Inquiry');
+---
+
+<section id="work-with-me" class="shell section split-section" aria-labelledby="work-with-me-title">
+  <div>
+    <h2 id="work-with-me-title">Work with me</h2>
+  </div>
+  <div class="work-with-me-copy">
+    <p>I'm an independent software engineer based in Japan, with a particular interest in AI infrastructure, developer tools, APIs, and real-world software engineering.</p>
+    <p>I'm open to collaborating with companies and engineering teams worldwide on:</p>
+    <ul>
+      <li>Independent technical reviews and benchmarks</li>
+      <li>LLM API evaluation and cost analysis</li>
+      <li>Sponsored technical articles</li>
+      <li>API and SDK integrations</li>
+      <li>Software engineering consulting</li>
+      <li>Open-source collaborations</li>
+    </ul>
+    <p>I focus on practical engineering, reproducible measurements, and transparent reporting. I retain editorial independence in sponsored work, and sponsorship does not guarantee favorable coverage. I disclose sponsorship in the article and make no promises about specific findings. I discuss scope and compensation for each project.</p>
+    <p>If you have a project in mind, feel free to get in touch with a brief description of the scope, expected deliverables, timeline, and approximate budget.</p>
+    <p>Available for remote and international collaborations.</p>
+    <a class="text-link emphasis" href={`mailto:${site.email}?subject=${subject}`}>Get in touch <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<style>
+  .work-with-me-copy {
+    max-width: 62ch;
+  }
+
+  .work-with-me-copy p,
+  .work-with-me-copy li {
+    color: var(--muted);
+  }
+
+  .work-with-me-copy > * + * {
+    margin-top: 15px;
+  }
+
+  .work-with-me-copy ul {
+    padding-left: 1.25rem;
+  }
+
+  .work-with-me-copy li + li {
+    margin-top: 5px;
+  }
+</style>

@@ -6,7 +6,7 @@ export const site = {
   name: 'Minoru Kitayama',
   handle: '@enjoydarts',
   role: 'Software Engineer & Indie Developer',
-  email: 'me@minoru.email',
+  email: 'minoru@kitayama.dev',
   github: 'https://github.com/enjoydarts',
   x: 'https://x.com/enjoydarts',
   sources: {
@@ -23,7 +23,7 @@ export function pagePath(locale: Locale, project?: string) {
 
 export const copy = {
   en: {
-    description: 'Software, open source, and experiments by Minoru Kitayama, a software engineer and indie developer traveling around Japan.',
+    description: 'Minoru Kitayama is an independent software engineer in Japan. Explore his projects and writing, or collaborate on technical benchmarks and LLM API evaluation.',
     navLabel: 'Main navigation',
     skip: 'Skip to content',
     nav: ['Home', 'Projects', 'Writing', 'About', 'Contact'],
