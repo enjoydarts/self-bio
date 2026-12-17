@@ -91,7 +91,7 @@ export const copy = {
     related: 'Related writing',
     website: 'Official website',
     repository: 'GitHub repository',
-    stack: 'Technology',
+    stack: 'Technology stack',
     nextProject: 'Explore another project',
   },
   ja: {
@@ -140,7 +140,7 @@ export const copy = {
     related: '関連記事',
     website: '公式サイト',
     repository: 'GitHubリポジトリ',
-    stack: '使用技術',
+    stack: '技術スタック',
     nextProject: 'ほかの制作物',
   },
 } as const;

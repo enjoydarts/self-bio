@@ -29,13 +29,6 @@ const content = project.localized[locale];
   {project.image && <ProjectMedia {project} {locale} eager detail />}
 
   <div class:list={['case-body', { section: !project.image }]}>
-    <aside class="case-sidebar" aria-labelledby="stack-title">
-      <h2 class="eyebrow" id="stack-title">{t.stack}</h2>
-      <ul role="list">
-        {project.stack.map((technology) => <li>{technology}</li>)}
-      </ul>
-    </aside>
-
     <div class="case-story">
       <section aria-labelledby="overview-title">
         <h2 id="overview-title">{t.overview}</h2>
@@ -57,6 +50,10 @@ const content = project.localized[locale];
       </section>
       <section aria-labelledby="choices-title">
         <h2 id="choices-title">{t.choices}</h2>
+        <h3 class="case-stack-heading">{t.stack}</h3>
+        <ul class="case-stack" role="list">
+          {project.stack.map((technology) => <li>{technology}</li>)}
+        </ul>
         <p>{content.choices}</p>
       </section>
     </div>

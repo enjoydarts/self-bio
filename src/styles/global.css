@@ -274,13 +274,15 @@ h2:lang(ja) { font-size: clamp(1.75rem, 3.45vw, 2.8rem); letter-spacing: -.055em
 .project-media.detail.linkrovia img { border-radius: 6px; }
 .project-media.detail.vistink { padding: clamp(12px, 5vw, 62px); }
 .project-media.detail.vistink img { max-width: 800px; }
-.case-body { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 3fr); gap: 36px; padding-block: clamp(40px, 7vw, 85px); }
-.case-sidebar ul { display: flex; flex-wrap: wrap; flex-direction: column; gap: 4px 15px; color: var(--muted); font-size: .89rem; padding: 0; list-style: none; }
+.case-body { padding-block: clamp(40px, 7vw, 85px); }
 .case-story { max-width: 68ch; display: grid; gap: 36px; }
 .case-story h2 { margin-bottom: 12px; font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.06em; }
 .case-story p, .case-story li { color: var(--muted); }
 .case-story ul { padding-inline-start: 1.2em; margin-block: 0; }
-.case-story li + li { margin-top: 6px; }
+.case-story ul:not(.case-stack) li + li { margin-top: 6px; }
+.case-story .case-stack-heading { margin: 0 0 8px; font-size: .88rem; font-weight: 650; }
+.case-story .case-stack { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 13px; padding: 0; list-style: none; font-size: .89rem; }
+.case-stack li { padding: 1px 8px; border: 1px solid var(--line); }
 .gallery-grid { display: grid; gap: 24px; margin-top: 24px; }
 .gallery-grid figure { border: 1px solid var(--line); background: var(--panel); padding: clamp(8px, 2vw, 24px); }
 .gallery-grid img { width: 100%; }
@@ -327,8 +329,7 @@ h2:lang(ja) { font-size: clamp(1.75rem, 3.45vw, 2.8rem); letter-spacing: -.055em
   .section-heading { margin-bottom: 16px; }
   .project > .project-media, .project.featured > .project-media { height: clamp(190px, 53vw, 320px); }
   .project-body { padding-block: 14px 18px; }
-  .split-section, .case-body { grid-template-columns: minmax(0, 1fr); }
-  .case-sidebar ul { flex-direction: row; margin-bottom: 0; }
+  .split-section { grid-template-columns: minmax(0, 1fr); }
   .writing-row { grid-template-columns: minmax(0, 1fr) max-content 15px; gap: 6px 12px; padding-block: 12px; }
   .post-meta { grid-column: 1; grid-row: 2; }
   .post-title { grid-column: 1 / 3; grid-row: 1; }
