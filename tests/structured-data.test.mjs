@@ -108,7 +108,7 @@ test('home pages emit one safe JSON-LD graph matching helper metadata and contac
 test('localized project pages link their software entity to the shared Person', async () => {
   for (const locale of ['en', 'ja']) {
     const prefix = locale === 'ja' ? 'ja/' : '';
-    for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio']) {
+    for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio', 'miruba', 'trendivis']) {
       const route = `${prefix}projects/${slug}/`;
       const { head, data: application } = await readPage(route);
       const canonical = `${site.url}/${route}`;

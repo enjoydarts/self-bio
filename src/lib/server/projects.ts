@@ -299,6 +299,104 @@ const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'miruba',
+    name: 'Miruba',
+    visibility: 'public',
+    featured: false,
+    order: 5,
+    tone: 'neutral',
+    stack: ['M5Stack Tab5', 'C++', 'TypeScript', 'Cloudflare Workers', 'D1'],
+    repository: 'https://github.com/enjoydarts/miruba',
+    // Synthetic data from the project's public README.
+    image: {
+      src: '/images/projects/miruba-market-board.webp',
+      width: 1280,
+      height: 720,
+      alt: {
+        en: 'Miruba’s touchscreen market board showing sample Japanese and US market data',
+        ja: '日米市場のサンプルデータを表示するMirubaのタッチ操作画面',
+      },
+    },
+    articles: [],
+    localized: {
+      en: {
+        category: 'Touchscreen & firmware',
+        description: 'A self-hosted desk display for Japanese and US markets and local weather, built for the M5Stack Tab5.',
+        overview: 'Miruba turns an M5Stack Tab5 into a touchscreen dashboard for market indices, favorite symbols, and local weather.',
+        motivation: 'Miruba puts market and weather information on a dedicated screen so both are easy to check at a glance.',
+        features: [
+          'Switch between Japanese and US market summaries and review recent price charts.',
+          'Find symbols by ticker or Japanese security code and save favorites on each device.',
+          'Check current weather, hourly and five-day forecasts, and Japan Meteorological Agency reports.',
+        ],
+        architecture: 'A TypeScript Cloudflare Worker handles HTTP requests and scheduled data collection. D1 stores market observations and device-specific favorites. The C++ firmware polls the Worker for compact updates over HTTPS.',
+        choices: 'A local replay mode uses synthetic data to exercise the backend without a Tab5 or provider credentials. The market board shows observation times so delayed quotes and daily closes have context.',
+      },
+      ja: {
+        category: 'タッチディスプレイ・ファームウェア',
+        description: '日米の市場情報と地域の天気を表示する、M5Stack Tab5向けのセルフホスト型デスクディスプレイ。',
+        overview: 'Mirubaは、M5Stack Tab5を使ったタッチ操作式のダッシュボードです。主要指数、登録した銘柄、地域の天気を表示します。',
+        motivation: '日米の市場と天気を、机の上の専用画面でひと目で確認できるようにしました。',
+        features: [
+          '日本と米国の市場概要を切り替え、直近の価格チャートを確認できます。',
+          'ティッカーや証券コードで銘柄を検索し、端末ごとにお気に入りを登録できます。',
+          '現在の天気、時間別・5日間の予報、気象庁の地域情報を確認できます。',
+        ],
+        architecture: 'TypeScriptで書いたCloudflare WorkerがHTTPリクエストと定期収集を処理します。市場データと端末ごとのお気に入りはD1に保存し、C++ファームウェアがHTTPS経由で更新を取得します。',
+        choices: 'ローカルのリプレイモードでは、Tab5やデータ提供元の認証情報がなくても、サンプルデータでバックエンドを確認できます。相場の観測時刻を表示し、遅延した価格や日次の終値がいつのデータか分かるようにしました。',
+      },
+    },
+  },
+  {
+    slug: 'trendivis',
+    name: 'Trendivis',
+    visibility: 'public',
+    featured: false,
+    order: 6,
+    tone: 'neutral',
+    stack: ['SvelteKit', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'Python'],
+    repository: 'https://github.com/enjoydarts/trendivis',
+    // Synthetic data from the project's public README.
+    image: {
+      src: '/images/projects/trendivis-market-today.webp',
+      width: 1440,
+      height: 1046,
+      alt: {
+        en: 'Trendivis market overview showing sample index performance and sector trends',
+        ja: '主要指数の値動きと業種別動向をサンプルデータで表示するTrendivisの市場概要画面',
+      },
+    },
+    articles: [],
+    localized: {
+      en: {
+        category: 'Market research',
+        description: 'A self-hostable research workspace for Japanese and US equities, with company search, price history, and watchlists.',
+        overview: 'Trendivis brings market overviews, company discovery, saved daily price charts, and research notes into one workspace.',
+        motivation: 'The workspace keeps company search, historical data, and saved research together while letting each instance owner configure their own data sources.',
+        features: [
+          'Browse Japanese and US markets, find companies by symbol or research filters, and chart historical prices.',
+          'Import price history from J-Quants, EODHD, or CSV.',
+          'Manage watchlists and saved research in a passkey-protected workspace, with optional local technical analysis.',
+        ],
+        architecture: 'A SvelteKit app runs on Cloudflare Workers with D1 and R2 storage. Provider adapters handle data imports, and an optional Python worker runs analysis locally.',
+        choices: 'The local demo uses synthetic data and works without provider credentials. Users can add their own data connections or import a CSV when they need live or historical market data.',
+      },
+      ja: {
+        category: '株式リサーチ',
+        description: '銘柄検索、価格履歴、ウォッチリストをまとめた、日米株向けのセルフホスト型リサーチツール。',
+        overview: 'Trendivisは、日米の市場概要、銘柄の絞り込み、日足チャート、保存したリサーチを一か所で確認できるワークスペースです。',
+        motivation: '銘柄検索から過去の価格データの確認、調査内容の保存までを一つの画面にまとめ、使うデータソースは利用者が選べるようにしました。',
+        features: [
+          '日米市場の概要を見ながら、銘柄コードや条件で企業を探し、価格の推移を確認できます。',
+          'J-Quants、EODHD、CSVから価格履歴を取り込めます。',
+          'パスキーで保護された画面でウォッチリストとリサーチを管理し、必要に応じてローカルでテクニカル分析を実行できます。',
+        ],
+        architecture: 'SvelteKitのアプリをCloudflare Workersで動かし、D1とR2を使ってデータを保存します。データソースごとのアダプターが取り込みを処理し、オプションのPythonワーカーがローカルで分析を実行します。',
+        choices: 'ローカルデモではサンプルデータを使うため、データ提供元の認証情報は不要です。実際の価格データが必要になったら、利用者自身のデータソースを接続するか、CSVを取り込めます。',
+      },
+    },
+  },
 ];
 
 export function getPublicProjects(): Project[] {
