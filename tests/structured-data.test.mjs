@@ -20,7 +20,7 @@ async function readPage(route) {
 }
 
 const titles = {
-  en: 'Minoru Kitayama | Software Engineer & Indie Developer',
+  en: 'Minoru Kitayama | Independent Software Engineer & Indie Developer',
   ja: copy.ja.profileTitle,
 };
 const descriptions = {
@@ -50,7 +50,7 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
   assert.equal(person.familyName, 'Kitayama');
   assert.equal(person.alternateName, 'enjoydarts');
   assert.equal(person.url, 'https://minoru.bio/');
-  assert.equal(person.jobTitle, 'Software Engineer & Indie Developer');
+  assert.equal(person.jobTitle, 'Independent Software Engineer & Indie Developer');
   assert.ok(person.description);
   assert.equal(person.image, 'https://minoru.bio/images/avatar.png');
   assert.deepEqual(person.sameAs, [
@@ -86,7 +86,8 @@ test('profile JSON-LD uses shared Person and WebSite entities for both locales',
     assert.equal(page.url, url);
     assert.equal(page.name, title);
     assert.equal(page.description, description);
-    assert.equal(page.dateModified, '2026-12-17T13:48:06+09:00');
+    assert.equal(page.dateModified, site.profileModifiedAt);
+    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
     assert.equal(page.inLanguage, locale);
     assert.equal(page.isPartOf['@id'], website['@id']);
     assert.equal(page.mainEntity['@id'], person['@id']);

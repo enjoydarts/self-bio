@@ -10,11 +10,11 @@ export const site = {
   givenName,
   familyName,
   handle: '@enjoydarts',
-  role: 'Software Engineer & Indie Developer',
+  role: 'Independent Software Engineer & Indie Developer',
   profileDescription: 'Independent software engineer and indie developer based in Japan.',
   profileImage: '/images/avatar.png',
   // Update when the published profile or contact information changes.
-  profileModifiedAt: '2026-12-17T13:48:06+09:00',
+  profileModifiedAt: '2026-12-17T14:12:55+09:00',
   topics: [
     'Software Engineering',
     'Web Development',
@@ -96,7 +96,7 @@ export const copy = {
   },
   ja: {
     description: '日本各地を旅しながら活動するソフトウェアエンジニア・個人開発者、Minoru Kitayamaの制作物、OSS、技術記事。',
-    profileTitle: `${site.name} | ソフトウェアエンジニア・個人開発者`,
+    profileTitle: `${site.name} | 独立系ソフトウェアエンジニア・個人開発者`,
     navLabel: 'メインナビゲーション',
     skip: '本文へ移動',
     nav: ['ホーム', '制作物', '記事', '自己紹介', '連絡先'],
