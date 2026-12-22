@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { test } from 'node:test';
+import { getPublicProjects } from '../src/lib/server/projects.ts';
+import { copy, pagePath, site } from '../src/lib/site.ts';
 
 const base = new URL('../dist/', import.meta.url);
 const read = (path) => readFile(new URL(path, base), 'utf8');
@@ -129,4 +131,68 @@ test('public host keeps the legacy social image URLs', async () => {
   await access(new URL('og.png', base));
   assert.match(await read('_redirects'), /^\/og\.png\.png\s+\/og\.png\s+301/m);
   assert.match(await read('_redirects'), /^\/images\/og\.png\s+\/og\.png\s+301/m);
+});
+
+test('Japanese home page has a localized document title', async () => {
+  const english = await read('index.html');
+  const japanese = await read('ja/index.html');
+  const title = (markup) => markup.match(/<title>([^<]+)<\/title>/)?.[1];
+
+  assert.ok(title(english));
+  assert.equal(title(japanese), copy.ja.profileTitle);
+  assert.notEqual(title(japanese), title(english));
+  assert.ok(japanese.includes(`property="og:title" content="${copy.ja.profileTitle}"`));
+  assert.ok(japanese.includes(`name="twitter:title" content="${copy.ja.profileTitle}"`));
+});
+
+test('llms.txt lists public projects and collaboration details', async () => {
+  const content = await read('llms.txt');
+  assert.match(content, /^# Minoru Kitayama/m);
+  assert.match(content, /## Work with me/);
+  assert.match(content, /Independent technical reviews and benchmarks/);
+  assert.ok(content.includes(`${site.url}/#work-with-me`));
+  for (const project of getPublicProjects()) {
+    for (const locale of ['en', 'ja']) {
+      assert.ok(content.includes(site.url + pagePath(locale, project.slug)));
+    }
+    assert.ok(content.includes(project.repository));
+    assert.ok(content.includes(project.localized.en.description));
+  }
+});
+
+test('project pages include localized shared header navigation and breadcrumbs', async () => {
+  for (const locale of ['en', 'ja']) {
+    const home = pagePath(locale);
+    const alternate = locale === 'ja' ? 'en' : 'ja';
+    const sections = ['', '#projects', '#writing', '#about', '#contact'];
+    for (const project of getPublicProjects()) {
+      const markup = await read(`${pagePath(locale, project.slug).slice(1)}index.html`);
+      const header = markup.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
+      assert.ok(header);
+      assert.ok(header.includes(`class="wordmark" href="${home}"`));
+      for (const [index, label] of copy[locale].nav.entries()) {
+        assert.ok(header.includes(`<a href="${home + sections[index]}">${label}</a>`));
+      }
+      assert.ok(header.includes(`data-language-switch href="${pagePath(alternate, project.slug)}" lang="${alternate}"`));
+      const breadcrumb = markup.match(/<nav class="breadcrumbs"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(breadcrumb);
+      assert.ok(breadcrumb.includes(`<a href="${home}">${copy[locale].nav[0]}</a>`));
+      assert.ok(breadcrumb.includes(`<a href="${home}#projects">${copy[locale].nav[1]}</a>`));
+      assert.ok(breadcrumb.includes(`aria-current="page"><span aria-hidden="true">›</span> ${project.name}</li>`));
+    }
+  }
+});
+
+test('home pages provide descriptive avatar text and section redirects', async () => {
+  const redirects = await read('_redirects');
+  for (const prefix of ['', 'ja/']) {
+    const home = await read(`${prefix}index.html`);
+    assert.ok(home.includes(`class="hero-avatar" src="/images/avatar.webp" width="50" height="50" alt="${site.name}"`));
+    const localePrefix = prefix ? '/ja' : '';
+    for (const section of ['projects', 'writing', 'about', 'contact']) {
+      for (const suffix of ['', '/']) {
+        assert.ok(redirects.includes(`${localePrefix}/${section}${suffix} ${localePrefix}/#${section} 301`));
+      }
+    }
+  }
 });

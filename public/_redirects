@@ -1,2 +1,19 @@
 /og.png.png /og.png 301
 /images/og.png /og.png 301
+
+/projects /#projects 301
+/projects/ /#projects 301
+/writing /#writing 301
+/writing/ /#writing 301
+/about /#about 301
+/about/ /#about 301
+/contact /#contact 301
+/contact/ /#contact 301
+/ja/projects /ja/#projects 301
+/ja/projects/ /ja/#projects 301
+/ja/writing /ja/#writing 301
+/ja/writing/ /ja/#writing 301
+/ja/about /ja/#about 301
+/ja/about/ /ja/#about 301
+/ja/contact /ja/#contact 301
+/ja/contact/ /ja/#contact 301

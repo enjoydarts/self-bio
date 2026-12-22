@@ -265,7 +265,12 @@ h2:lang(ja) { font-size: clamp(1.75rem, 3.45vw, 2.8rem); letter-spacing: -.055em
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: 0 19px; }
 
 .case-header { padding-block: clamp(30px, 5vw, 66px) clamp(29px, 5vw, 54px); }
-.case-back { margin-bottom: clamp(18px, 4vw, 44px); }
+.breadcrumbs { padding-top: 18px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: .875rem; }
+.breadcrumbs li > span { margin-inline-end: 4px; color: var(--muted); }
+.breadcrumbs a { color: inherit; text-underline-offset: .2em; }
+.breadcrumbs a:hover { color: var(--accent); }
+.breadcrumbs [aria-current='page'] { color: var(--ink); }
 .case-header h1 { margin-block: 6px 15px; overflow-wrap: anywhere; }
 .case-deck { max-width: 56ch; color: var(--muted); font-size: clamp(1.1rem, 2.7vw, 1.4rem); }
 .case-header .text-links { margin-top: 13px; }

@@ -22,7 +22,7 @@ const { locale, project } = Astro.props;
 const projects = getPublicProjects();
 const t = copy[locale];
 const canonical = site.url + pagePath(locale, project?.slug);
-const title = project ? `${project.name} | ${site.name}` : `${site.name} | ${site.role}`;
+const title = project ? `${project.name} | ${site.name}` : locale === 'ja' ? copy.ja.profileTitle : `${site.name} | ${site.role}`;
 const description = project ? project.localized[locale].description : t.description;
 const next = projects.find((item) => item.slug !== project?.slug);
 const structuredData = project ? {
@@ -35,7 +35,7 @@ const structuredData = project ? {
   author: { '@type': 'Person', '@id': personId, name: site.name },
   sameAs: [project.website, project.repository].filter(Boolean),
   ...(project.image && { image: site.url + project.image.src }),
-} : getProfileStructuredData(locale, locale === 'ja' ? copy.ja.profileTitle : title, description);
+} : getProfileStructuredData(locale, title, description);
 ---
 
 <Layout

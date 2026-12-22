@@ -15,8 +15,14 @@ const content = project.localized[locale];
 ---
 
 <article class="shell case-study">
+  <nav class="breadcrumbs" aria-label={locale === 'ja' ? 'パンくずリスト' : 'Breadcrumb'}>
+    <ol role="list">
+      <li><a href={pagePath(locale)}>{t.nav[0]}</a></li>
+      <li><span aria-hidden="true">›</span> <a href={pagePath(locale) + '#projects'}>{t.nav[1]}</a></li>
+      <li aria-current="page"><span aria-hidden="true">›</span> {project.name}</li>
+    </ol>
+  </nav>
   <header class="case-header">
-    <a class="text-link case-back" href={pagePath(locale) + '#projects'}><span aria-hidden="true">←</span> {t.back}</a>
     <p class="eyebrow">{content.category}</p>
     <h1>{project.name}</h1>
     <p class="case-deck">{content.description}</p>

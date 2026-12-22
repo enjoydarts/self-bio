@@ -22,7 +22,7 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'ja-JP
   <div class="shell hero-inner">
     <div class="hero-copy">
       <div class="hero-identity">
-        <img class="hero-avatar" src="/images/avatar.webp" width="50" height="50" alt="" decoding="async" />
+        <img class="hero-avatar" src="/images/avatar.webp" width="50" height="50" alt={site.name} decoding="async" />
         <div class="hero-identity-text" lang="en">
           <p class="hero-name">{site.name}</p>
           <p class="hero-handle">{site.handle}</p>
