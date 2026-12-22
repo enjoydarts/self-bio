@@ -100,7 +100,7 @@ test('each localized page has reciprocal canonical, hreflang and share metadata'
 test('sitemap contains every localized page and no legacy OGP routes', async () => {
   const routes = new Set(await readRoutes());
   assert.ok(routes.has('') && routes.has('ja/'));
-  for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio', 'miruba', 'trendivis']) {
+  for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio', 'miruba', 'trendivis', 'geologkit', 'pixovue']) {
     assert.ok(routes.has(`projects/${slug}/`));
   }
   for (const route of routes) {
@@ -115,7 +115,7 @@ test('both home pages link to each project case study', async () => {
   const routes = new Set(await readRoutes());
   for (const prefix of ['', 'ja/']) {
     const home = await read(`${prefix}index.html`);
-    for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio', 'miruba', 'trendivis']) {
+    for (const slug of ['linkrovia', 'vistink', 'sifto', 'cycrio', 'miruba', 'trendivis', 'geologkit', 'pixovue']) {
       const detail = `${prefix}projects/${slug}/`;
       assert.ok(home.includes(`href="/${detail}"`), `Missing home link to ${detail}`);
       assert.ok(routes.has(detail), `Missing sitemap entry for ${detail}`);

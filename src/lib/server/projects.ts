@@ -410,6 +410,88 @@ const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'geologkit',
+    name: 'GeoLogKit',
+    visibility: 'public',
+    featured: false,
+    order: 7,
+    tone: 'neutral',
+    stack: ['nRF Connect SDK 3.2.0', 'SvelteKit', 'Hono', 'Cloudflare Workers', 'D1', 'R2'],
+    repository: 'https://github.com/enjoydarts/geologkit',
+    articles: [],
+    // Synthetic data from https://github.com/enjoydarts/geologkit/blob/main/README.md
+    image: {
+      src: '/images/projects/geologkit-overview.webp',
+      width: 1512,
+      height: 1040,
+      alt: {
+        en: 'Synthetic GPS and environmental logs shown in the GeoLogKit map dashboard',
+        ja: '合成データのGPS・環境ログを表示するGeoLogKitの地図ダッシュボード',
+      },
+    },
+    localized: {
+      en: {
+        category: 'GPS environmental logging',
+        description: 'An open-source, self-hosted GPS and environmental logger for Nordic Thingy:91 X, with a map dashboard.',
+        overview: 'GeoLogKit records GNSS tracks and sensor readings in the field, then presents them in a map dashboard.',
+        motivation: 'It makes location and environmental observations practical to collect over long field sessions and review later.',
+        features: ['Explore GNSS tracks in 2D and 3D.', 'Record temperature, humidity, pressure, motion, battery, and network readings.', 'Send data in LTE-M batches with a persistent queue, and use a simulator for development.', 'Query collected data through a read-only MCP interface.'],
+        architecture: 'The Thingy:91 X firmware uses nRF Connect SDK 3.2.0. A SvelteKit dashboard connects to a Hono API on Cloudflare Workers, backed by D1 and private R2 storage.',
+        choices: 'Batch transmission and a persistent queue support intermittent connectivity. The simulator supports development without field hardware.',
+      },
+      ja: {
+        category: 'GPS・環境ロギング',
+        description: 'Nordic Thingy:91 X向けのオープンソース・セルフホスト型GPS・環境ロガーと地図ダッシュボード。',
+        overview: 'GeoLogKitはGNSS軌跡とセンサー値を現地で記録し、地図ダッシュボードで振り返るツールです。',
+        motivation: '長時間のフィールド計測で位置と環境の記録を継続し、後から確認できるようにします。',
+        features: ['GNSS軌跡を2D・3Dで確認できます。', '気温、湿度、気圧、動き、電池、ネットワークの状態を記録します。', 'LTE-Mでまとめて送信し、永続キューで通信断に備えます。シミュレーターも利用できます。', '読み取り専用MCPインターフェースから記録データを参照できます。'],
+        architecture: 'Thingy:91 XのファームウェアはnRF Connect SDK 3.2.0を使用します。SvelteKitのダッシュボードはCloudflare Workers上のHono APIに接続し、データの保存にはD1と非公開R2を使います。',
+        choices: 'バッチ送信と永続キューで断続的な通信に対応し、シミュレーターで実機がない場合の開発も行えます。',
+      },
+    },
+  },
+  {
+    slug: 'pixovue',
+    name: 'Pixovue',
+    visibility: 'public',
+    featured: false,
+    order: 8,
+    tone: 'neutral',
+    stack: ['ESP32-P4', 'ESP-IDF', 'C++', 'Cloudflare Workers', 'D1'],
+    repository: 'https://github.com/enjoydarts/pixovue',
+    articles: [],
+    // Synthetic data from https://github.com/enjoydarts/pixovue/blob/main/README.md
+    image: {
+      src: '/images/projects/pixovue-clock.webp',
+      width: 1280,
+      height: 800,
+      alt: {
+        en: 'Pixovue sample screen showing a clock and synthetic weather data',
+        ja: '時計と合成データの天気を表示するPixovueのサンプル画面',
+      },
+    },
+    localized: {
+      en: {
+        category: 'Ambient dashboard',
+        description: 'An always-on 8-inch dashboard for Seeed reTerminal D1001 (ESP32-P4), spanning weather, markets, indoor conditions, and daily context.',
+        overview: 'Pixovue brings everyday information onto the reTerminal D1001 display, with touch interaction and switchable scenes.',
+        motivation: 'A dedicated screen keeps useful context visible at a glance and adjusts its brightness for nighttime use.',
+        features: ['Show weather and forecasts, market data, and indoor environmental readings.', 'Add news, itineraries, and astronomy information to the dashboard.', 'Use touch controls to switch scenes and lower brightness at night.', 'Preview the interface during development with synthetic data.'],
+        architecture: 'The device renders the interface natively using ESP-IDF and C++. An optional self-hosted API uses Cloudflare Workers and D1.',
+        choices: 'Native rendering targets the 8-inch 1280×800 screen. The optional API and synthetic-data preview support self-hosting and development.',
+      },
+      ja: {
+        category: '常時表示ダッシュボード',
+        description: 'Seeed reTerminal D1001（ESP32-P4）向けの8インチ常時表示ダッシュボード。天気、市況、室内環境や日々の情報を表示します。',
+        overview: 'PixovueはreTerminal D1001に日常の情報をまとめ、タッチ操作とシーン切替に対応します。',
+        motivation: '必要な情報をひと目で確認できる専用画面を用意し、夜間は輝度を抑えられるようにします。',
+        features: ['天気と予報、市況、室内環境を表示します。', 'ニュース、旅程、天文情報もまとめられます。', 'タッチ操作でシーンを切り替え、夜間は輝度を下げられます。', '開発時は合成データを使ったプレビューを利用できます。'],
+        architecture: 'ESP-IDFとC++で端末上にネイティブ描画します。任意のセルフホストAPIにはCloudflare WorkersとD1を利用します。',
+        choices: '8インチ1280×800画面に合わせたネイティブ描画を採用し、APIなしの開発用プレビューにも対応します。',
+      },
+    },
+  },
 ];
 
 export function getPublicProjects(): Project[] {
