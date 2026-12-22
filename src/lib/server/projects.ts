@@ -310,7 +310,7 @@ const projects: Project[] = [
     repository: 'https://github.com/enjoydarts/miruba',
     // Synthetic data from the project's public README.
     image: {
-      src: '/images/projects/miruba-market-board.webp?v=d9254e78',
+      src: '/images/projects/miruba-market-dashboard.webp',
       width: 1280,
       height: 720,
       alt: {
